@@ -95,7 +95,7 @@ npx convex env set OPERATOR_EMAIL {{operatorEmail}}
 
   envPublic: `npx convex env set SITE_URL https://{{domain}}
 npx convex env set OPERATOR_EMAIL {{operatorEmail}}
-# AI_PROVIDER stays UNSET for v1 (all AI controls hidden). Never set OPENROUTER_API_KEY.
+# AI_PROVIDER stays UNSET for v1 (all AI controls hidden). Never set the OpenRouter key env var.
 npx convex env set PROVISION_WEBHOOK_SECRET <set in shell, not chat>
 npx convex env set AUTH_RESEND_KEY <set in shell, not chat>
 npx convex env set AUTH_EMAIL_FROM "{{appName}} <hello@{{domain}}>"`,

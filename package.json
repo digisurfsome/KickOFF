@@ -23,6 +23,7 @@
     "convex": "^1.41.0",
     "jszip": "^3.10.1",
     "lucide-react": "^1.21.0",
+    "marked": "^18.0.10",
     "next": "16.2.9",
     "next-themes": "^0.4.6",
     "react": "19.2.4",
