@@ -3,6 +3,7 @@
 // intentionally absent: v1 ships with AI_PROVIDER unset and all AI controls
 // hidden.
 import { DefaultsSection } from "@/components/kickoff/settings/DefaultsSection";
+import { GithubSection } from "@/components/kickoff/settings/GithubSection";
 import { StandardTextSection } from "@/components/kickoff/settings/StandardTextSection";
 
 export default function SettingsPage() {
@@ -31,6 +32,15 @@ export default function SettingsPage() {
             block&apos;s version.
           </p>
           <StandardTextSection />
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold">GitHub</h2>
+          <p className="mt-0.5 mb-4 text-sm text-muted-foreground">
+            Personal access token for one-tap repo creation from the
+            boilerplate template.
+          </p>
+          <GithubSection />
         </section>
       </div>
     </div>
