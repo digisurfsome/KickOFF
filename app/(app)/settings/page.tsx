@@ -2,6 +2,7 @@
 // GitHub. Profile/password moved to /account. The boilerplate AI card is
 // intentionally absent: v1 ships with AI_PROVIDER unset and all AI controls
 // hidden.
+import { DefaultsSection } from "@/components/kickoff/settings/DefaultsSection";
 import { StandardTextSection } from "@/components/kickoff/settings/StandardTextSection";
 
 export default function SettingsPage() {
@@ -15,6 +16,14 @@ export default function SettingsPage() {
       </div>
 
       <div className="space-y-10 pb-20 md:pb-6">
+        <section>
+          <h2 className="text-lg font-semibold">Defaults</h2>
+          <p className="mt-0.5 mb-4 text-sm text-muted-foreground">
+            Pre-filled into every new project intake.
+          </p>
+          <DefaultsSection />
+        </section>
+
         <section>
           <h2 className="text-lg font-semibold">Standard Text</h2>
           <p className="mt-0.5 mb-4 text-sm text-muted-foreground">

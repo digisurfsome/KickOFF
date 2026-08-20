@@ -1,10 +1,13 @@
 "use client";
-import Image from "next/image";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useQuery } from "convex/react";
 import {
+  FolderKanbanIcon,
   LayoutDashboardIcon,
+  RocketIcon,
+  SettingsIcon,
   ShieldIcon,
 } from "lucide-react";
 import { api } from "@/convex/_generated/api";
@@ -20,7 +23,8 @@ type NavItem = {
 
 const NAV: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", Icon: LayoutDashboardIcon },
-  // Settings now lives in the Account menu (bottom-left), not the main nav.
+  { href: "/projects", label: "Projects", Icon: FolderKanbanIcon },
+  { href: "/settings", label: "Settings", Icon: SettingsIcon },
   { href: "/admin", label: "Admin", Icon: ShieldIcon, operatorOnly: true },
 ];
 
@@ -41,16 +45,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Brand — logo spans the available width, horizontally centred */}
         <Link
           href="/dashboard"
-          className="flex items-center justify-center px-4 py-5 transition-opacity hover:opacity-90"
+          className="flex items-center gap-2 px-5 py-5 transition-opacity hover:opacity-90"
         >
-          <Image
-            src="/brand/small-transparent.png"
-            alt="App logo"
-            width={300}
-            height={63}
-            priority
-            className="h-auto w-full"
-          />
+          <RocketIcon className="size-5" aria-hidden="true" />
+          <span className="text-lg font-semibold tracking-tight">Kickoff</span>
         </Link>
 
         {/* Nav */}
