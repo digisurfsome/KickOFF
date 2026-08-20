@@ -1,45 +1,27 @@
-// app/settings/page.tsx
-import { AiForm } from "@/components/settings/AiForm";
-import { ProfileForm } from "@/components/settings/ProfileForm";
-import { SecurityForm } from "@/components/settings/SecurityForm";
+// app/(app)/settings/page.tsx — Kickoff settings: Defaults, Standard Text,
+// GitHub. Profile/password moved to /account. The boilerplate AI card is
+// intentionally absent: v1 ships with AI_PROVIDER unset and all AI controls
+// hidden.
+import { StandardTextSection } from "@/components/kickoff/settings/StandardTextSection";
 
 export default function SettingsPage() {
   return (
-    <div className="mx-auto max-w-3xl px-8 py-7">
-      <div className="mb-8">
-        <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
+    <div className="mx-auto max-w-4xl px-4 py-6 md:px-8">
+      <div className="mb-6">
+        <h1 className="text-xl font-semibold tracking-tight">Settings</h1>
         <p className="mt-0.5 text-sm text-muted-foreground">
-          Manage your profile and account security.
+          Defaults, Standard Text blocks, and GitHub access.
         </p>
       </div>
 
-      <div className="space-y-10">
+      <div className="space-y-10 pb-20 md:pb-6">
         <section>
-          <h2 className="text-lg font-semibold">Profile</h2>
-          <p className="mb-4 mt-0.5 text-sm text-muted-foreground">
-            Your name and email.
+          <h2 className="text-lg font-semibold">Standard Text</h2>
+          <p className="mt-0.5 mb-4 text-sm text-muted-foreground">
+            The editable blocks used by the document generator. Saving bumps the
+            block&apos;s version.
           </p>
-          <ProfileForm />
-        </section>
-
-        <hr className="border-border" />
-
-        <section>
-          <h2 className="text-lg font-semibold">Password</h2>
-          <p className="mb-4 mt-0.5 text-sm text-muted-foreground">
-            Change the password you use to sign in.
-          </p>
-          <SecurityForm />
-        </section>
-
-        <hr className="border-border" />
-
-        <section>
-          <h2 className="text-lg font-semibold">AI</h2>
-          <p className="mb-4 mt-0.5 text-sm text-muted-foreground">
-            Bring your own OpenRouter key for AI features.
-          </p>
-          <AiForm />
+          <StandardTextSection />
         </section>
       </div>
     </div>

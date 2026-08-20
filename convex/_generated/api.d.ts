@@ -14,11 +14,13 @@ import type * as auth from "../auth.js";
 import type * as authGate from "../authGate.js";
 import type * as email from "../email.js";
 import type * as http from "../http.js";
+import type * as lib_seedContent from "../lib/seedContent.js";
 import type * as operator from "../operator.js";
 import type * as password from "../password.js";
 import type * as provisionHttp from "../provisionHttp.js";
 import type * as provisioning from "../provisioning.js";
 import type * as seed from "../seed.js";
+import type * as standardText from "../standardText.js";
 import type * as testSupport from "../testSupport.js";
 import type * as users from "../users.js";
 
@@ -35,11 +37,13 @@ declare const fullApi: ApiFromModules<{
   authGate: typeof authGate;
   email: typeof email;
   http: typeof http;
+  "lib/seedContent": typeof lib_seedContent;
   operator: typeof operator;
   password: typeof password;
   provisionHttp: typeof provisionHttp;
   provisioning: typeof provisioning;
   seed: typeof seed;
+  standardText: typeof standardText;
   testSupport: typeof testSupport;
   users: typeof users;
 }>;
