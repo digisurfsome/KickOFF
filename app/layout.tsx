@@ -6,8 +6,13 @@ import { ConvexClientProvider } from "./ConvexClientProvider";
 import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
-  title: "AI26 Codebase",
-  description: "Author, present, and deliver guided mind maps.",
+  title: "Kickoff",
+  description:
+    "Turn a project intake into every document the build pipeline needs.",
+  icons: {
+    icon: "/icons/icon-192.png",
+    apple: "/icons/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({
