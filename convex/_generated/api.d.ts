@@ -26,6 +26,7 @@ import type * as operator from "../operator.js";
 import type * as operatorSettings from "../operatorSettings.js";
 import type * as password from "../password.js";
 import type * as projectLinks from "../projectLinks.js";
+import type * as projectNotes from "../projectNotes.js";
 import type * as projects from "../projects.js";
 import type * as provisionHttp from "../provisionHttp.js";
 import type * as provisioning from "../provisioning.js";
@@ -60,6 +61,7 @@ declare const fullApi: ApiFromModules<{
   operatorSettings: typeof operatorSettings;
   password: typeof password;
   projectLinks: typeof projectLinks;
+  projectNotes: typeof projectNotes;
   projects: typeof projects;
   provisionHttp: typeof provisionHttp;
   provisioning: typeof provisioning;

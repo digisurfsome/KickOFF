@@ -10,6 +10,9 @@ const isProtectedRoute = createRouteMatcher([
   "/dashboard(.*)",
   "/admin(.*)",
   "/settings(.*)",
+  "/projects(.*)",
+  "/account(.*)",
+  "/api/projects(.*)",
 ]);
 
 // Public (no auth required).
