@@ -350,6 +350,38 @@ export const deleteUserAccount = mutation({
       .collect();
     await Promise.all(apiKeys.map((k) => ctx.db.delete(k._id)));
 
+    // Kickoff app data. Projects own intake/documents/stepProgress/notes/links
+    // rows (keyed by projectId), so cascade through each project first.
+    const projects = await ctx.db
+      .query("projects")
+      .withIndex("by_user", (q) => q.eq("userId", userId))
+      .collect();
+    for (const project of projects) {
+      for (const table of [
+        "intake",
+        "documents",
+        "stepProgress",
+        "projectNotes",
+        "projectLinks",
+      ] as const) {
+        const rows = await ctx.db
+          .query(table)
+          .withIndex("by_project", (q) => q.eq("projectId", project._id))
+          .collect();
+        await Promise.all(rows.map((r) => ctx.db.delete(r._id)));
+      }
+      await ctx.db.delete(project._id);
+    }
+
+    // operatorSettings + githubTokens: "by_user" index, keyed by [userId].
+    for (const table of ["operatorSettings", "githubTokens"] as const) {
+      const rows = await ctx.db
+        .query(table)
+        .withIndex("by_user", (q) => q.eq("userId", userId))
+        .collect();
+      await Promise.all(rows.map((r) => ctx.db.delete(r._id)));
+    }
+
     // ── 2. Convex Auth records (so the user can't sign in & no stale rows) ──
     // authAccounts: "userIdAndProvider" index, keyed by [userId, provider].
     const accounts = await ctx.db
