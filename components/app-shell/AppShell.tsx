@@ -6,6 +6,7 @@ import { useQuery } from "convex/react";
 import {
   FolderKanbanIcon,
   LayoutDashboardIcon,
+  NotebookPenIcon,
   RocketIcon,
   SettingsIcon,
   ShieldIcon,
@@ -19,6 +20,8 @@ type NavItem = {
   label: string;
   Icon: typeof LayoutDashboardIcon;
   operatorOnly?: boolean;
+  /** Absolute URL that opens in a new tab (e.g. the Hub's Dev Log). */
+  external?: boolean;
 };
 
 const NAV: NavItem[] = [
@@ -26,6 +29,13 @@ const NAV: NavItem[] = [
   { href: "/projects", label: "Projects", Icon: FolderKanbanIcon },
   { href: "/settings", label: "Settings", Icon: SettingsIcon },
   { href: "/admin", label: "Admin", Icon: ShieldIcon, operatorOnly: true },
+  // Cross-app Dev Log lives in the Hub; deep-link to this app's entries.
+  {
+    href: "https://hub-hill.vercel.app/devlog?app=kickoff",
+    label: "Dev notes",
+    Icon: NotebookPenIcon,
+    external: true,
+  },
 ];
 
 /**
@@ -53,12 +63,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {/* Nav */}
         <nav className="flex-1 space-y-0.5 px-3 py-2">
-          {items.map(({ href, label, Icon }) => {
-            const active = pathname === href || pathname.startsWith(`${href}/`);
+          {items.map(({ href, label, Icon, external }) => {
+            const active =
+              !external && (pathname === href || pathname.startsWith(`${href}/`));
             return (
               <Link
                 key={href}
                 href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noreferrer" : undefined}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
